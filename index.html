@@ -116,7 +116,7 @@ Responde en español (excepto prompt IA en inglés).`,
 
 async function callGemini(apiKey, tool, userInput) {
   const prompt = `${PROMPTS[tool]}\n\n---\n\nUsuario: ${userInput}`;
-  const models = ["gemini-2.0-flash-lite","gemini-2.0-flash","gemini-1.5-flash-latest"];
+  const models = ["gemini-2.0-flash","gemini-2.5-flash","gemini-2.0-flash-lite"];
   let lastError = "No se pudo conectar. Intenta en unos segundos.";
   for (const model of models) {
     for (let attempt = 0; attempt < 3; attempt++) {
