@@ -127,7 +127,7 @@ async function callGemini(apiKey, tool, userInput) {
           headers:{"Content-Type":"application/json"},
           body: JSON.stringify({
             contents:[{parts:[{text:prompt}]}],
-            generationConfig:{temperature:0.85, maxOutputTokens:1800},
+            generationConfig:{temperature:0.85, maxOutputTokens:8192},
           }),
         });
         if (res.status === 429) {
