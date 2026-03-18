@@ -38,6 +38,7 @@ const TOOLS = [
   { id:"viral",     icon:"⚡", label:"¿Viral?",     color:"#f7c59f" },
   { id:"calendar",  icon:"◈", label:"Calendario",  color:"#a78bfa" },
   { id:"thumbnail", icon:"◉", label:"Miniatura",   color:"#f9a825" },
+  { id:"script",    icon:"✍", label:"Script",      color:"#39ff14" },
 ];
 
 const DESC = {
@@ -46,6 +47,7 @@ const DESC = {
   viral:    "Score de potencial viral con diagnóstico completo",
   calendar: "Calendario editorial de 4 semanas",
   thumbnail:"Miniatura perfecta con prompt listo para IA",
+  script:  "Guión completo listo para grabar tu video",
 };
 
 const PLACEHOLDERS = {
@@ -54,6 +56,7 @@ const PLACEHOLDERS = {
   viral:    "Ej: Reacción a una IA que predice letras de canciones inexistentes...",
   calendar: "Ej: Abril 2025, quiero enfocarme en IA musical y humor negro...",
   thumbnail:"Ej: Video donde una IA compone una canción basada en mis miedos...",
+  script:  "Ej: Video de 8 minutos mostrando cómo la IA compuso mi canción más oscura...",
 };
 
 const PROMPTS = {
@@ -112,6 +115,36 @@ Marca con ⭐ la mejor.
 🔥 POR QUÉ VA A GENERAR CLICKS
 
 Responde en español (excepto prompt IA en inglés).`,
+
+  script:`Eres guionista experto para el canal @rays_ia de Raymundo López. Estética cyberpunk-noir, música generada con IA, humor oscuro e irónico. Tu voz es oscura, inteligente, con toques de humor negro.
+
+Dado el tema y duración del video, genera un GUIÓN COMPLETO listo para grabar con esta estructura:
+
+🎬 GANCHO (0:00 - 0:15)
+Las primeras palabras que dirás en cámara. Debe ser impactante, generar curiosidad o miedo inmediato. Sin presentaciones aburridas — directo al golpe.
+
+📖 INTRODUCCIÓN (0:15 - 1:00)
+Contexto rápido. ¿Por qué este tema importa? ¿Qué va a aprender o ver el espectador? Termina con una promesa de lo que viene.
+
+🔩 DESARROLLO (el bloque más largo)
+Divide el contenido en 3-5 bloques temáticos claros. Cada bloque con:
+→ TÍTULO DEL BLOQUE
+→ Lo que dices en cámara (texto completo, natural, conversacional)
+→ [NOTA DE PRODUCCIÓN]: indicación de qué mostrar en pantalla (clips, texto, música, efecto)
+
+⚡ CLÍMAX / MOMENTO VIRAL
+El momento más impactante del video. La revelación, el giro, el dato que nadie esperaba. Aquí es donde el espectador pausa y comparte.
+
+🎯 CIERRE Y CTA (últimos 30-45 seg)
+Conclusión memorable + llamada a la acción específica (suscribirse, comentar, ver otro video). Termina con una frase oscura/irónica que sea el sello de @rays_ia.
+
+🎵 MÚSICA SUGERIDA
+3 sugerencias de atmósfera musical para el video (no canciones específicas, sino estilos: ej. "synthwave industrial lento", "glitch ambiental perturbador")
+
+⏱ TIEMPO ESTIMADO POR SECCIÓN
+Desglose en minutos/segundos de cada parte.
+
+Escribe el guión en primera persona como si fuera Raymundo hablando. Tono: inteligente, oscuro, con humor negro sutil. Nada genérico. Responde en español.`,
 };
 
 async function callGemini(apiKey, tool, userInput) {
